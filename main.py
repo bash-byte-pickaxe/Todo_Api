@@ -37,8 +37,19 @@ def get_Todo(db : session = Depends(get_db)):
 
 @app.get("/list/{todo_id}")
 def get_Id(todo_id : int, db : session = Depends(get_db)):
-    netodo = db.query(database_model.todo).filter(database_model.todo.todo_id == todo_id).first()
+    new_todo = db.query(database_model.todo).filter(database_model.todo.todo_id == todo_id).first()
     return {
             "message" : "fetched successfully",
-            "data"    : netodo
+            "data"    : new_todo
         }
+
+@app.put("/edit/{todo_id}")
+def update_todo(todo_id : int,title : str, db : session = Depends(get_db)):
+    new_todo = db.query(database_model.todo).filter(database_model.todo.todo_id == todo_id).first()
+    new_todo.title = title
+    db.add(new_todo)
+    return{
+        "message" : "updated successful",
+        "data"    : new_todo
+    }
+
