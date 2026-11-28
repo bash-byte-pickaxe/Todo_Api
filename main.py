@@ -44,12 +44,15 @@ def get_Id(todo_id : int, db : session = Depends(get_db)):
         }
 
 @app.put("/edit/{todo_id}")
-def update_todo(todo_id : int,title : str, db : session = Depends(get_db)):
+def update_todo(todo_id : int,title : str, completed : bool,db : session = Depends(get_db)):
     new_todo = db.query(database_model.todo).filter(database_model.todo.todo_id == todo_id).first()
     new_todo.title = title
+    new_todo.completed = completed
     db.add(new_todo)
+    db.commit()
     return{
-        "message" : "updated successful",
+        "message" : "updated successfully",
         "data"    : new_todo
     }
+
 
