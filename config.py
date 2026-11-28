@@ -1,4 +1,4 @@
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, session
 from sqlalchemy import create_engine
 
 db_url = "postgresql://postgres:Howl@localhost:5432/Todo"
