@@ -26,3 +26,19 @@ def create_Todo(todo : todo_model, db : session = Depends(get_db)):
         "message" : "created successfully",
         "data"    : new_todo
     }
+
+@app.get("/list")
+def get_Todo(db : session = Depends(get_db)):
+    todo_list = db.query(database_model.todo).all()
+    return {
+        "length" : len(todo_list),
+        "data"    : todo_list
+     }
+
+@app.get("/list/{todo_id}")
+def get_Id(todo_id : int, db : session = Depends(get_db)):
+    netodo = db.query(database_model.todo).filter(database_model.todo.todo_id == todo_id).first()
+    return {
+            "message" : "fetched successfully",
+            "data"    : netodo
+        }
