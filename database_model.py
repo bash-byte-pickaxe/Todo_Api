@@ -5,6 +5,5 @@ Base = declarative_base()
 class todo(Base):
     todo_id = Column(Integer, primary_key = True, index = True)
     title = Column(String)
-    completed = Column(Boolean)
+    completed = Column(Boolean, default=False)
 
-    
